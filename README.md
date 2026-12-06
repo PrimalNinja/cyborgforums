@@ -10,6 +10,8 @@ is set up and how it is deployed: `README-FORUM.md`.
 - New write-up: docs/JSCONNECT-HOW-IT-CONNECTS.md - the order of events from an empty tab to a logged-in member, and which encoding is in use at each point
 - microBRICS2 carries a 16-bit block offset
 - Decoders never refuse: whether a decode is right is the integrity step's job, not the decoder's
+- The sealed connection's exchanges are settable: how many (exchanges, 1 to 256) and in a group of what size (groupbytes: 32 to 512 bytes) in system/jsconnect.json
+- As shipped: 4 exchanges in the 2048-bit group, as before
 
 ### Fixes
 - The status line at the bottom of the page sits under its rule again

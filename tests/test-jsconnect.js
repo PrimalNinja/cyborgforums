@@ -193,7 +193,7 @@ function testTrits(objPage_a)
 	var bigB = BigInt(0);
 	var bigM = BigInt(0);
 	var arrPrime = objPage_a.jsconnectPrime();
-	var bigPrime = BigInt('0x' + objPage_a.JSCONNECT_GROUP_PRIME);
+	var bigPrime = BigInt('0x' + objPage_a.JSCONNECT_GROUP_PRIMES[256]);
 	var intStart = 0;
 
 	function toBig(arrX_a) { var bigR = BigInt(0); var intK = 0; for (intK = arrX_a.length - 1; intK >= 0; intK--) { bigR = bigR * BigInt(243) + BigInt(arrX_a[intK]); } return bigR; }
@@ -202,7 +202,19 @@ function testTrits(objPage_a)
 
 	console.log('trits');
 	check(toBig(arrPrime) === bigPrime, 'the group prime converts from hex to trits and back', '');
-	check(objPage_a.zbytesToHex(objPage_a.tritToOctets(arrPrime)) === objPage_a.JSCONNECT_GROUP_PRIME, 'the prime back to hex is the same hex', '');
+	check(objPage_a.zbytesToHex(objPage_a.tritToOctets(arrPrime)) === objPage_a.JSCONNECT_GROUP_PRIMES[256], 'the prime back to hex is the same hex', '');
+	// the groups: the page's list and the server's are the one list, and each prime is the size its key says
+	var strServerList = fs.readFileSync(path.join(g_strRoot, 'inc-jsconnect.php'), 'utf8');
+	var arrSizes = Object.keys(objPage_a.JSCONNECT_GROUP_PRIMES);
+	var intListBad = 0;
+	var intSize = 0;
+	for (intSize = 0; intSize < arrSizes.length; intSize++)
+	{
+		if (strServerList.indexOf(arrSizes[intSize] + " => '" + objPage_a.JSCONNECT_GROUP_PRIMES[arrSizes[intSize]] + "'") < 0) { intListBad++; }
+		if (objPage_a.JSCONNECT_GROUP_PRIMES[arrSizes[intSize]].length !== (parseInt(arrSizes[intSize], 10) * 2)) { intListBad++; }
+	}
+	check((arrSizes.join(',') === '32,64,128,256,384,512') && (intListBad === 0) && ((strServerList.match(/^\t\t\d+ => '[0-9a-f]+'/gm) || []).length === arrSizes.length), 'the groups: six sizes, the same primes on the page and the server', arrSizes.join(',') + ' bad ' + intListBad);
+	check((objPage_a.jsconnectGroupBytes() === 256) && (objPage_a.jsconnectExchanges() === 4), 'the settings the page was given: 4 exchanges of 256 bytes', objPage_a.jsconnectExchanges() + ' x ' + objPage_a.jsconnectGroupBytes());
 	for (intI = 0; intI < 200; intI++)
 	{
 		arrA = rnd(1 + (intI % 300)); arrB = rnd(1 + ((intI * 7) % 300)); arrM = rnd(1 + ((intI * 13) % 100));
