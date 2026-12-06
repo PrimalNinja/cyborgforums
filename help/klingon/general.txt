@@ -1,0 +1,26 @@
+General Commands
+These commands provide general information and control.
+
+language [<language>]
+
+	Shows your current language or sets a new one.
+
+languages
+
+	Lists available human languages for which to use the system.
+
+reset
+
+	Resets the environment and loses all code currently in the code editor.
+	
+startup
+
+	Displays the startup text.
+
+terms
+
+	naDev mIw 'agh, tu'lu'chugh. bIghojDI' bIlaj.
+
+app <key> <operation>
+
+	Daq 'ochbogh mIw'e' lo'lu'bogh De'wI' (app.php ghajbogh) ta' yIqet. mIw mu'mey 'oH De'wI' Qu''e'; SoHvaD ta' Qorwaghmeyvam.

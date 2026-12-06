@@ -1,0 +1,58 @@
+Perintah Akun  
+Perintah-perintah ini berkaitan dengan akun Anda dan akses akun.
+
+about [<message>]
+
+	Menampilkan pesan tentang Anda atau mengatur yang baru.
+	
+admins [<alias>]
+
+	Menampilkan semua pengguna admin dari sistem. Alias dapat mengandung karakter wildcard * atau ?.
+	
+alias [<alias>]
+
+	Menampilkan alias Anda atau mengatur yang baru.
+	
+device <devicekey> <alias>
+
+	Memberikan perangkat Anda alias baru.
+	
+devices
+
+	Menampilkan perangkat-perangkat Anda.
+	
+login <username> <password>
+
+	Masuk ke perangkat saat ini.
+	
+logout
+
+	Keluar dari perangkat saat ini.
+	
+offline
+
+	Menandai Anda sebagai offline untuk pengguna lain, ini adalah default untuk pendaftaran baru.
+	
+online
+
+	Menandai Anda sebagai online untuk pengguna lain, Anda tetap online sampai Anda mengubah diri Anda menjadi offline.
+	
+password <oldpassword> <newpassword> (atau chpwd)
+
+	Mengubah kata sandi Anda.
+	
+register <username> <password> [<alias>]
+
+	Membuat akun pengguna baru. Catatan: Ini tidak membuat Anda masuk ke akun yang baru dibuat.
+	
+sites [<number>]
+
+	Nampilake situs sing gegandhengan sing nuduhake login sampeyan, nganggo nomer; sites <nomer> nggawa sampeyan menyang situs kasebut wis login. Login digawa pranala dhewe, dudu cookie utawa apa wae sing dikirim dhewe, lan mung ana supaya siji login nyakup situs-situs iki - ora ana sing dilacak. Metu saka salah siji nggawe sampeyan metu saka kabeh.
+	
+username [<username>]
+
+	Menampilkan nama pengguna Anda atau mengatur yang baru.
+	
+users [<alias>]
+
+	Menampilkan semua pengguna dari sistem. Alias dapat mengandung karakter wildcard * atau ?.

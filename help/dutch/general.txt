@@ -1,0 +1,26 @@
+Algemene Commando's  
+Deze commando's bieden algemene informatie en controle.  
+
+language [<language>]  
+
+    Toont je huidige taal of stelt een nieuwe in.  
+
+languages  
+
+    Lijst beschikbare menselijke talen waarvoor je het systeem kunt gebruiken.  
+
+reset  
+
+    Reset de omgeving en verliest alle code die momenteel in de code-editor staat.  
+
+startup  
+
+    Toont de opstarttekst.  
+
+terms
+
+	Toont de voorwaarden van deze site, als die er zijn. Aanmelden is ze aanvaarden.
+
+app <key> <operation>
+
+	Voert een bewerking uit van de eigen serverkant van een geïnstalleerde toepassing (een met app.php). Welke bewerkingen er zijn is de zaak van de toepassing; haar vensters roepen dit voor je aan.

@@ -1,0 +1,5 @@
+{
+	"attachmentmax": 2097152,
+	"attachmentkinds": "jpg,jpeg,png,gif,webp,txt,md,pdf,zip,mp3,json,csv",
+	"pagesize": 25
+}

@@ -1,0 +1,26 @@
+Comandos Generales  
+Estos comandos proporcionan información general y control.  
+
+language [<language>]  
+
+	Muestra tu idioma actual o establece uno nuevo.  
+
+languages  
+
+	Enumera los idiomas humanos disponibles para usar en el sistema.  
+
+reset  
+
+	Restablece el entorno y pierde todo el código actualmente en el editor de código.  
+
+startup  
+
+	Muestra el texto de inicio.  
+
+terms
+
+	Muestra los términos y condiciones de este sitio, si los tiene. Registrarse es aceptarlos.
+
+app <key> <operation>
+
+	Ejecuta una operación del lado servidor propio de una aplicación instalada (una con app.php). Cuáles son las operaciones es asunto de la aplicación; sus ventanas lo llaman por ti.

@@ -1,0 +1,26 @@
+Amri za Kawaida  
+Amri hizi zinatoa taarifa za jumla na udhibiti.  
+
+language [<language>]  
+
+    Inaonyesha lugha yako ya sasa au inaweka lugha mpya.  
+
+languages  
+
+    Inataja lugha za kibinadamu zinazopatikana za kutumia mfumo.  
+
+reset  
+
+    Inarejesha mazingira na kupoteza msimbo wote ulio kwenye mhariri wa msimbo.  
+
+startup  
+
+    Inaonyesha maandiko ya kuanzisha.  
+
+terms
+
+	Huonyesha sheria na masharti ya tovuti hii, ikiwa ipo. Kujisajili ni kuyakubali.
+
+app <key> <operation>
+
+	Huendesha operesheni ya upande wa seva wa programu iliyosakinishwa (yenye app.php). Operesheni ni jambo la programu; madirisha yake huita hii kwa niaba yako.

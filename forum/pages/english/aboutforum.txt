@@ -1,0 +1,18 @@
+Welcome to Cyborg Forums!
+
+Cyborg Forums is a place to talk. Boards hold threads, threads hold posts, and everyone who has joined can read them and take part.
+
+With Cyborg Forums, you can:
+
+- Start a thread on a board, or reply to one
+- Write posts with headings, lists, links and code, and attach pictures and files
+- Send messages to other members, and keep a list of contacts
+- Send a secured message to another member, encoded under two pictures only the two of you hold
+- Search every board for a word or two
+- Report a post or a message to the keepers
+
+You log in with two pictures of your own instead of a password. The pictures never leave your computer. Keep the signature file you are given when you join: with your pictures, it is your way back in from another browser.
+
+The keepers look after the forum: they set the boards, and can lock, pin or remove threads and posts.
+
+Cyborg Forums is built on CyborgShell, which is described next.

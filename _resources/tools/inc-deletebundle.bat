@@ -1,0 +1,7 @@
+ECHO ON
+
+ECHO %1 
+
+ECHO OFF
+
+IF EXIST %1 del %1

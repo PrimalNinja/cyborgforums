@@ -1,0 +1,71 @@
+JavaScript Lint 0.3.0 (JavaScript-C 1.5 2004-09-24)
+Developed by Matthias Miller (http://www.JavaScriptLint.com)
+
+cyborgShell_API.js
+cyborgShell.js
+D:\dev\cyborgforums\js\cyborgShell.js(766): lint warning: regular expressions should be preceded by a left parenthesis, assignment, colon, or comma
+		else if (!/^[A-Za-z0-9_.-]+$/.test(strUser)) { strError = 'The login name is letters, digits, dot, dash and underscore.'; }
+..........................^
+
+D:\dev\cyborgforums\js\cyborgShell.js(1074): lint warning: regular expressions should be preceded by a left parenthesis, assignment, colon, or comma
+		else if (!/^[A-Za-z0-9_.-]+$/.test(strUser)) { strError = 'The login name is letters, digits, dot, dash and underscore.'; }
+..........................^
+
+cyborgUI.js
+cyborgWiki.js
+formRenderer.js
+listRenderer.js
+mapProviders.js
+mapLayers.js
+formRecord.js
+trits.js
+zoscii.js
+assets.js
+jsconnect.js
+lss.js
+cyborgshellapikeyencoder.js
+cliform.js
+csapikeysform.js
+csbundleform.js
+csbundlesform.js
+csconfigform.js
+csserviceform.js
+cssettingform.js
+desktop.js
+desktop_api.js
+fileChooser.js
+filelisterform.js
+settingsform.js
+tablesetupsform.js
+textEditor.js
+texteditorform.js
+wikiform.js
+youtubeform.js
+D:\dev\cyborgforums\home\desktop\youtubeform.js(157): lint warning: regular expressions should be preceded by a left parenthesis, assignment, colon, or comma
+					if ((strName === YOUTUBE_LIBRARY_OLDFILE) || /^VIDEO--.+\.json$/.test(strName) || (strName === 'SYSTEMFORM--VIDEO.json'))
+.....................................................................................^
+
+recordform.js
+recordlisterform.js
+youtubeplayerform.js
+forumcommon.js
+forumform.js
+forumthreadsform.js
+forumthreadform.js
+forumreadform.js
+forumpostform.js
+D:\dev\cyborgforums\forum\forumpostform.js(163): lint warning: regular expressions should be preceded by a left parenthesis, assignment, colon, or comma
+				else if (!/^https?:\/\/[^\s"<>|\]]+$/i.test(strAddress))
+..........................................^
+
+forumboardform.js
+forummessagesform.js
+forummessageform.js
+forummembersform.js
+forumprofileform.js
+D:\dev\cyborgforums\forum\forumprofileform.js(102): lint warning: regular expressions should be preceded by a left parenthesis, assignment, colon, or comma
+		if ((strAlias.length === 0) || /\s/.test(strAlias))
+...............................................^
+
+
+0 error(s), 5 warning(s)

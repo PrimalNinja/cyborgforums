@@ -1,0 +1,59 @@
+歡迎來到 CyborgShell!
+
+本幫助指南將引導您了解可用的各種命令和功能。
+
+請務必通過輸入 'help about' 來閱讀相關信息，通過輸入 'help privacy' 來閱讀隱私政策，以及通過輸入 'help terms' 來閱讀條款與條件。
+（基本上，如果您使用此產品，即表示您同意隱私政策和條款與條件）
+
+您可以註冊，以便登錄並編寫自己的程序，並與他人分享。
+輸入 'help account' 獲取有關註冊和登錄命令以及其他一些帳戶命令的幫助。
+
+幫助索引
+
+help
+
+	顯示此幫助索引。
+
+help general
+
+	顯示一般命令的幫助。
+	
+help editor
+
+	顯示編輯器命令的幫助。
+	
+help file
+
+	顯示文件命令的幫助。
+	
+help account
+
+	顯示帳戶命令的幫助。
+	
+help sharing
+
+	顯示共享命令的幫助。
+
+help projects
+
+	顯示有關專案的說明：屬於您自己的檔案空間，像資料夾一樣，可以共享。
+
+help about
+
+	顯示有關此產品的一些信息。
+	
+help roadmap
+
+	顯示我們計劃對此產品進行的某些信息。
+	
+help privacy
+
+	顯示隱私政策。
+
+help terms
+
+	顯示條款與條件。
+
+help etiquette
+
+	顯示此公共系統的禮儀規則。

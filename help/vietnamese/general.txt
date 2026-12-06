@@ -1,0 +1,26 @@
+Lệnh Chung  
+Những lệnh này cung cấp thông tin chung và điều khiển.
+
+language [<language>]
+
+	Hiển thị ngôn ngữ hiện tại của bạn hoặc thiết lập một ngôn ngữ mới.
+
+languages
+
+	Liệt kê các ngôn ngữ con người có sẵn để sử dụng trong hệ thống.
+
+reset
+
+	Đặt lại môi trường và mất tất cả mã hiện có trong trình chỉnh sửa mã.
+
+startup
+
+	Hiển thị văn bản khởi động.
+
+terms
+
+	Hiển thị điều khoản và điều kiện của trang này, nếu có. Đăng ký là chấp nhận chúng.
+
+app <key> <operation>
+
+	Chạy một thao tác ở phía máy chủ riêng của một ứng dụng đã cài (ứng dụng có app.php). Thao tác nào là việc của ứng dụng; các cửa sổ của nó gọi thao tác này thay bạn.

@@ -1,0 +1,44 @@
+Terms & Conditions
+
+Limitations
+
+By using this system, you agree not to use it to negatively impact, compromise, or exploit other systems, networks, or services that are not part of this environment.
+
+By using this system, you also agree to follow the etiquette rules outlined under Etiquette below.
+
+Test Our Limits
+
+You are free to use this system as you see fit. In fact, we encourage you to try and push the system to its limits. Attempt to hack, crack, or bring the system down - we want to see what you're capable of!
+
+By using this system, you acknowledge that:
+
+- We do not guarantee the security or integrity of the system
+- We do not guarantee the privacy or confidentiality of any information shared or stored on the system
+- You are responsible for your own actions on the system
+
+Cookies
+
+If you do not login, we do not store cookies on your computer.  If you login, we do, but only to allow you to remain logged in until you logout again. 
+
+Security
+
+You log in with two pictures of your own. The pictures are never sent to the server and are not known to us - the server keeps only a signature made from them. Where an account has a password, it is not stored as plain text on the server and is not known to us either - it is not a decryptable password.
+
+
+Etiquette
+
+This is a forum: members post where other members can read it and can message eachother. There is no personally identifiable information that is shared within the system unless people choose to share it in what they post, attach, message or put in their profile.
+
+Considering there are all ages and types of people using this system:
+
+Be lawful.
+Be nice.
+
+
+Privacy Policy
+
+No Privacy Guarantees
+
+By using this system, you acknowledge that we do not guarantee the privacy or confidentiality of any information shared or stored on this system.
+
+That's it. This policy simply states that there are no privacy guarantees, which aligns with our Terms & Conditions.

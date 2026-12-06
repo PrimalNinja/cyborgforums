@@ -1,0 +1,26 @@
+Ogólne polecenia  
+Te polecenia dostarczają ogólnych informacji i kontroli.  
+
+language [<language>]  
+
+	Pokazuje twój obecny język lub ustawia nowy.  
+
+languages  
+
+	Wyświetla dostępne ludzkie języki, które można wykorzystać w systemie.  
+
+reset  
+
+	Zresetowuje środowisko i traci cały kod aktualnie w edytorze kodu.  
+
+startup  
+
+	Wyświetla tekst uruchamiania.  
+
+terms
+
+	Pokazuje regulamin tej witryny, jeśli go ma. Rejestracja oznacza jego akceptację.
+
+app <key> <operation>
+
+	Uruchamia operację własnej strony serwerowej zainstalowanej aplikacji (takiej, która ma app.php). Jakie są operacje, to sprawa aplikacji; jej okna wywołują to za ciebie.

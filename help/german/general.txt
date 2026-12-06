@@ -1,0 +1,26 @@
+Allgemeine Befehle  
+Diese Befehle bieten allgemeine Informationen und Kontrolle.  
+
+language [<language>]
+
+    Zeigt Ihre aktuelle Sprache an oder setzt eine neue.
+
+languages
+
+    Listet verfügbare menschliche Sprachen auf, die im System verwendet werden können.
+
+reset  
+
+	Setzt die Umgebung zurück und verliert allen Code, der sich derzeit im Code-Editor befindet.  
+
+startup  
+
+	Zeigt den Starttext an.
+
+terms
+
+	Zeigt die Nutzungsbedingungen dieser Seite, falls es welche gibt. Die Registrierung akzeptiert sie.
+
+app <key> <operation>
+
+	Führt eine Operation der eigenen Serverseite einer installierten Anwendung aus (einer mit app.php). Welche Operationen es gibt, ist Sache der Anwendung; ihre Fenster rufen dies für Sie auf.

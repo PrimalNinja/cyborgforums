@@ -1,0 +1,26 @@
+Allmänna kommandon  
+Dessa kommandon ger allmän information och kontroll.  
+
+language [<language>]  
+
+    Visar ditt nuvarande språk eller ställer in ett nytt.  
+
+languages  
+
+    Visar tillgängliga mänskliga språk som kan användas med systemet.  
+
+reset  
+
+    Återställer miljön och förlorar all kod som för närvarande finns i kodredigeraren.  
+
+startup  
+
+    Visar starttexten.  
+
+terms
+
+	Visar webbplatsens villkor, om den har några. Att registrera sig är att godkänna dem.
+
+app <key> <operation>
+
+	Kör en operation på en installerad applikations egen serversida (en som har app.php). Vilka operationerna är är applikationens sak; dess fönster anropar detta åt dig.

@@ -1,0 +1,46 @@
+=What this forum is, and how it is built=
+
+This is written to be open. Nothing here is a promise; it is a description.
+
+'''What it is'''
+
+This forum is a complete copy of CyborgShell (MIT licence, github.com/PrimalNinja/cyborgshell) with the forum laid on top of it. The shell underneath is not a fork: it is the same shell, locked down by a configuration file that says which commands members may use, what opens when you log in, and which tiles the desktop shows.
+
+'''The server'''
+
+- PHP, with no database. Everything is kept as files, in JSON.
+- One entry point: index.php. Every request is a JSON command and every reply is JSON (result, message, results, metadata). There is no second way in.
+- The forum's own server side is one file that the shell runs as an application. It trusts the shell's login and checks ownership on every write.
+
+'''The page'''
+
+- The page the server gives you is one line of text and a few lines of script. Everything else - scripts, style sheets, the page's markup - is fetched by name through the same entry point.
+- The first scripts fetched are the ones that make the connection. They come in the clear and are not minified, so you can read exactly what they do.
+
+'''The connection'''
+
+- Your browser and the server make four Diffie-Hellman exchanges (the 2048-bit group 14 of RFC 3526). The arithmetic is done in trits, in plain script you can read.
+- The four shared secrets are combined into a 256-byte ROM (512 nibbles, the full size of a microBRICS ROM). Under it the server sends a 128 KB session ROM.
+- From then on every request and every reply is encoded under the session ROM in two layers (ZOSCII): rolling hash, then microBRICS2, then BRICS2. Each layer takes its own ROM from a position in the session ROM chosen at random for that message, and carries the position in front. A sequence number means a request replayed is refused.
+- The session lives in the page's memory only. It is never stored in the browser, and every page load makes a new one.
+- What this does not do: the exchange does not prove the server is the server. Someone who controls the network between you and it from the first byte could stand in the middle. That is known and open.
+
+'''Logging in'''
+
+- You log in with two pictures of your own. Your browser makes a signature from them. The pictures are never sent.
+- What your browser keeps is encoded under both pictures (microBRICS2 under one, BRICS2 under the other), from a different place in each picture every time.
+- The server keeps the signature, not the pictures. A cookie keeps this browser logged in.
+
+'''What the forum provides'''
+
+- Boards, threads and posts. Posts are wiki markup; HTML is neutered.
+- Attachments, limited in size and kind by the server, visible to every member who can see the post.
+- Messages between members, contacts, and a way to report a post or a message to the keepers.
+- Keepers can remove any post or thread, lock and pin threads, set the boards and read the reports.
+- Secured messages, if two members want them: the message is encoded in the browser under two other pictures that both members hold. The server keeps neither the subject nor the text and cannot read it. A secured message carries no attachments.
+
+'''What is not protected'''
+
+- There is no privacy guarantee. The keepers and whoever runs the server can read everything that is not a secured message.
+- Attachments and pictures in posts are served to members by address.
+- We do not guarantee the security or the integrity of the system.

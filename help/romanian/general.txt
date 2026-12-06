@@ -1,0 +1,26 @@
+Comenzi Generale  
+Aceste comenzi oferă informații generale și control.
+
+language [<language>]
+
+	Afișează limba ta curentă sau setează una nouă.
+
+languages
+
+	Listează limbile umane disponibile pentru a folosi sistemul.
+
+reset
+
+	Resetează mediul și pierde tot codul aflat în prezent în editorul de cod.
+
+startup
+
+	Afișează textul de pornire.
+
+terms
+
+	Afișează termenii și condițiile acestui site, dacă există. Înregistrarea înseamnă acceptarea lor.
+
+app <key> <operation>
+
+	Rulează o operațiune a părții de server proprii unei aplicații instalate (una cu app.php). Care sunt operațiunile este treaba aplicației; ferestrele ei apelează asta pentru dumneavoastră.
