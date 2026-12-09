@@ -1364,7 +1364,8 @@ function forumMembersByKeys($arrKeys_a)
 }
 
 // for keepers: how each member last connected, by login name -> { connectedby, lastconnected }. connectedby reads
-// "DH" (the sealed connection, its keys exchanged) or "No DH", then how the login was proved: keys (the signature),
+// "DH" (the sealed connection, its keys exchanged), "PSK" (the sealed connection under the pre-shared key) or
+// "No DH", then how the login was proved: keys (the signature),
 // password, or token (a login passed on by a related site). A member who has not logged in since this was kept is
 // not in the list.
 function forumMembersConnected()
@@ -1386,6 +1387,10 @@ function forumMembersConnected()
 				if (is_array($arrUser) && isset($arrUser['username']) && isset($arrUser['connected']) && is_array($arrUser['connected']))
 				{
 					$strConnection = (isset($arrUser['connected']['connection']) && ($arrUser['connected']['connection'] === 'dh')) ? 'DH' : 'No DH';
+					if (isset($arrUser['connected']['connection']) && ($arrUser['connected']['connection'] === 'psk'))
+					{
+						$strConnection = 'PSK';
+					}
 					$strProvedBy = (isset($arrUser['connected']['provedby']) && in_array($arrUser['connected']['provedby'], array('keys', 'password', 'token'))) ? $arrUser['connected']['provedby'] : '';
 					$arrResult[$arrUser['username']] = array('connectedby' => $strConnection . ((strlen($strProvedBy) > 0) ? (', ' . $strProvedBy) : ''), 'lastconnected' => isset($arrUser['connected']['datetime']) ? (string)$arrUser['connected']['datetime'] : '');
 				}

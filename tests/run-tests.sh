@@ -101,6 +101,8 @@ if command -v node >/dev/null 2>&1; then
 	run node "$TESTS_DIR/test-throttle.js" "$BASE_URL" "$ROOT_DIR"
 	# jsconnect end to end: its own php -S with sealing required, the page's scripts in node, the wire checked for plaintext
 	run node "$TESTS_DIR/test-jsconnect.js" "$ROOT_DIR"
+	# jsconnect's choice of key exchange (Diffie-Hellman or pre-shared keys) in a headless browser: the form, its dimming, typed and browsed keys
+	run env NODE_PATH="$NODE_DIR/node_modules" node "$TESTS_DIR/test-jsconnect-choice.js" "$ROOT_DIR"
 	# the page's assets through the entry point: the stub page, the list, the connect stage in the clear, the rest sealed
 	run env NODE_PATH="$NODE_DIR/node_modules" node "$TESTS_DIR/test-assets.js" "$ROOT_DIR"
 	# the naming rule: code binds to ge- (gb-) classes only, never to a style (gs-), so a style can be changed without breaking anything

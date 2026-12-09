@@ -67,6 +67,22 @@ done when it is not.
 **Cost:** about half a second per power in the browser, eight powers for four exchanges. On the server it is
 milliseconds with gmp.
 
+### 2b. Or the pre-shared key in place of the handshake (9 December 2026)
+
+- With `JSCONNECTPSK` on in `inc-env.php`, the page first asks, explicitly, how to secure the connection:
+  Diffie-Hellman key exchange (step 2) or the pre-shared key. Nothing is chosen for the member; Connect is dimmed until
+  one is. With `JSCONNECTPSK` off (as shipped) nothing is asked and step 2 runs as before.
+- The pre-shared key is three strings of 54 base-62 characters (the nuget's `MicroZOSCII.FromBase62`), typed into the
+  form or browsed to as a JSON file `{"keys": [three strings]}` - the same file the server holds as
+  `system/jsconnect/presharedkey.json`. The three in order are the 240-nibble micro ROM.
+- It simply replaces the Diffie-Hellman: the page asks `{"method": "psk"}`, and step 3 follows with the session ROM
+  sealed under the key instead of under the exchanged secrets. A key other than the server's does not open it, and the
+  form comes back saying so.
+- The key never travels. A login records `"connection": "psk"`; the keepers' list of members shows "PSK" beside "DH".
+
+**In use:** no Diffie-Hellman at all. The trust is the key's - handed over at the office, the first in the order of key
+trust - not the exchange's. The full detail is in `docs/JSCONNECT.md`, "The pre-shared key".
+
 ### 3. The session ROM comes down (rolling hash + microBRICS2)
 
 - The server makes a **session ROM**: 128 KB of random bytes mixed with a file from its material folder. It saves it
