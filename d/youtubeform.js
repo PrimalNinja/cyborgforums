@@ -1,5 +1,5 @@
-﻿// CyborgShell v20250307 ===========================================================
-// by PrimalNinja of Cyborg Unicorn Pty Ltd. Copyright 2025. All Rights Reserved.
+﻿// CyborgShell v20261206 ===========================================================
+// by PrimalNinja of Cyborg Unicorn Pty Ltd. Copyright 2026. All Rights Reserved.
 
 /*jsl:ignore*/
 

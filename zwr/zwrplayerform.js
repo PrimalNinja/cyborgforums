@@ -39,7 +39,7 @@ function ZWRPlayerForm(strFormID_a, objAPI_a, objParameters_a)
 	function atEnd()
 	{
 		var strBehaviour = zwrBehaviourOf(String(api.element('#' + m_strFormID, '.ge-zwrbehaviour').val() || ''));
-		if (!m_blnPlaying) { }
+		if (!m_blnPlaying) { doNothing(); }
 		else if (strBehaviour === 'repeat') { m_strPointer = ''; m_arrHistory = []; setStatus('The programme starts again'); fetchNext(); }
 		else if (strBehaviour === 'wait') { startWait(); }
 		else { stop('Stopped: the end of the programme'); }
@@ -82,6 +82,10 @@ function ZWRPlayerForm(strFormID_a, objAPI_a, objParameters_a)
 		if (m_intWaitTimer !== 0) { clearInterval(m_intWaitTimer); m_intWaitTimer = 0; }
 	}
 
+	function doNothing()
+	{
+	}
+
 	function escapeHTML(strText_a)
 	{
 		return String(strText_a === undefined || strText_a === null ? '' : strText_a).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -100,7 +104,7 @@ function ZWRPlayerForm(strFormID_a, objAPI_a, objParameters_a)
 			zwrNext(api, m_objStation, strAfter, function(objItem_a, strError_a)
 			{
 				m_blnFetching = false;
-				if (m_blnClosed || !m_blnPlaying) { }
+				if (m_blnClosed || !m_blnPlaying) { doNothing(); }
 				else if (m_blnFetchAgain) { m_blnFetchAgain = false; fetchNext(); }
 				else if (strError_a.length > 0) { stop(strError_a); }
 				else if (objItem_a === null) { atEnd(); }
@@ -314,7 +318,7 @@ function ZWRPlayerForm(strFormID_a, objAPI_a, objParameters_a)
 				formRecordStoreLoad(api, 'a:', 'STATION', String(m_objParameters.code || ''), function(objRecord_a)
 				{
 					var strProblem = '';
-					if (m_blnClosed) { }
+					if (m_blnClosed) { doNothing(); }
 					else if (objRecord_a === null) { api.element('#' + m_strFormID, '.ge-formbody').html('<div style="padding: 20px;">That station is not on this desktop any more.</div>'); }
 					else
 					{

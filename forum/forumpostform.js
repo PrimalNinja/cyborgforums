@@ -160,7 +160,7 @@ function ForumPostForm(strFormID_a, objAPI_a, objParameters_a)
 				{
 					doNothing();
 				}
-				else if (!/^https?:\/\/[^\s"<>|\]]+$/i.test(strAddress))
+				else if (!(/^https?:\/\/[^\s"<>|\]]+$/i).test(strAddress))
 				{
 					api.dialogAlert('A link starts with https:// or http:// and has no spaces.');
 				}

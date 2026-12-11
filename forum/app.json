@@ -2,6 +2,8 @@
  "key": "forum",
  "title": "Forum",
  "version": "1.0",
+ "code": "FORUM",
+ "scripts": [],
  "hide": [
   "Text Editor",
   "Wiki",

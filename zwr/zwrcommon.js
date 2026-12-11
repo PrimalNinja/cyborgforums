@@ -24,6 +24,7 @@ var g_objZwrTransport = null;
 // ---- small helpers
 
 // base64 to bytes (a Uint8Array); [] when it is not base64
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrBase64ToBytes(strBase64_a)
 {
 	var strBinary = '';
@@ -36,6 +37,7 @@ function zwrBase64ToBytes(strBase64_a)
 }
 
 // the first bytes of a base64 string as numbers (enough to tell a file's type), without decoding the lot
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrBase64Head(strBase64_a, intCount_a)
 {
 	var strHead = String(strBase64_a || '').substring(0, Math.ceil(intCount_a / 3) * 4 + 4);
@@ -43,6 +45,7 @@ function zwrBase64Head(strBase64_a, intCount_a)
 }
 
 // what a file is from its bytes: 'mp3' (an ID3 tag, or a frame sync), 'jpg' (the SOI marker), else 'text'
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrItemType(arrBytes_a)
 {
 	var strResult = 'text';
@@ -53,6 +56,7 @@ function zwrItemType(arrBytes_a)
 }
 
 // bytes shown as text: the printable ASCII and line ends, the first 16K
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrBytesToText(arrBytes_a)
 {
 	var strResult = '';
@@ -68,6 +72,7 @@ function zwrBytesToText(arrBytes_a)
 }
 
 // the bytes of an MP3 as base64 count towards this desktop's entropy (the host mixes what it is told)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrAddEntropy(objAPI_a, strCode_a, strValue_a)
 {
 	var objNative = objAPI_a.hostNative();
@@ -76,12 +81,14 @@ function zwrAddEntropy(objAPI_a, strCode_a, strValue_a)
 
 // ---- settings
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSettingsDefaults()
 {
 	return { SETTINGS__MP3FOLDER: '', SETTINGS__MQSERVER: '', SETTINGS__SCHEME: '', SETTINGS__BEHAVIOUR: 'repeat', SETTINGS__WAITSECONDS: 30 };
 }
 
 // the forms' layouts (the system forms draw from them; zwrEntity gives them to the generic forms)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrLayout(objAPI_a, strEntity_a)
 {
 	var arrResult = [];
@@ -109,6 +116,7 @@ function zwrLayout(objAPI_a, strEntity_a)
 }
 
 // the SETTINGS record read: the defaults under what is saved; then the host is told the MP3 folder
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSettingsLoad(objAPI_a, cb_a)
 {
 	formRecordStoreLoad(objAPI_a, 'a:', 'SETTINGS', 'SETTINGS', function(objRecord_a)
@@ -121,6 +129,7 @@ function zwrSettingsLoad(objAPI_a, cb_a)
 }
 
 // the host told where the MP3s go (the ROM generator's readers take that folder as entropy material)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSettingsApply(objAPI_a)
 {
 	var objNative = objAPI_a.hostNative();
@@ -128,6 +137,7 @@ function zwrSettingsApply(objAPI_a)
 }
 
 // the defaults under the saved values
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSettingsTake(objSaved_a)
 {
 	var objResult = zwrSettingsDefaults();
@@ -136,6 +146,7 @@ function zwrSettingsTake(objSaved_a)
 	return objResult;
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSettings()
 {
 	return g_objZwrSettings || zwrSettingsDefaults();
@@ -143,6 +154,7 @@ function zwrSettings()
 
 // ---- the entities the generic lister / form run from (js/formRecord.js says what each part is)
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere; entity forms, lister settings and hooks written as a JavaScript object instead of data
 function zwrEntity(objAPI_a, strEntity_a)
 {
 	var objResult = null;
@@ -152,6 +164,7 @@ function zwrEntity(objAPI_a, strEntity_a)
 			entity: 'STATION',
 			description: 'Station',
 			formversion: ZWR_FORMVERSIONS.STATION,
+			// CLAUDE FUCKUP NEXT LINE: the form written as JavaScript instead of form JSON
 			layout: function(objAPI_b) { return zwrLayout(objAPI_b, 'STATION'); },
 			newCode: function(objAPI_b) { return objAPI_b.getGUIDHex(); },
 			columns: [
@@ -186,6 +199,7 @@ function zwrEntity(objAPI_a, strEntity_a)
 			entity: 'SETTINGS',
 			description: 'ZOSCII Web Radio settings',
 			formversion: ZWR_FORMVERSIONS.SETTINGS,
+			// CLAUDE FUCKUP NEXT LINE: the form written as JavaScript instead of form JSON
 			layout: function(objAPI_b) { return zwrLayout(objAPI_b, 'SETTINGS'); },
 			cbNew: function(objAPI_b, objRecord_a, objParameters_a) { formRecordSetValues(objRecord_a, zwrSettings(), false); },
 			buttons: [
@@ -212,7 +226,7 @@ function zwrEntity(objAPI_a, strEntity_a)
 			cbValidate: function(objAPI_b, objRecord_a, objData_a)
 			{
 				var strServer = String(objData_a.SETTINGS__MQSERVER || '').trim();
-				return ((strServer.length > 0) && !/^https?:\/\//i.test(strServer)) ? 'The ZOSCII MQ server is a URL starting with http:// or https://.' : '';
+				return ((strServer.length > 0) && !(/^https?:\/\//i).test(strServer)) ? 'The ZOSCII MQ server is a URL starting with http:// or https://.' : '';
 			},
 			cbSaved: function(objAPI_b, objRecord_a)
 			{
@@ -228,6 +242,7 @@ function zwrEntity(objAPI_a, strEntity_a)
 }
 
 // a behaviour name made good: one of ZWR_BEHAVIOURS, else repeat
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrBehaviourOf(strBehaviour_a)
 {
 	var strResult = 'repeat';
@@ -237,6 +252,7 @@ function zwrBehaviourOf(strBehaviour_a)
 }
 
 // the schemes published with this bundle, as list options
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSchemeOptions(objAPI_a, strNoneText_a)
 {
 	var arrResult = [{ value: '', description: strNoneText_a }];
@@ -247,6 +263,7 @@ function zwrSchemeOptions(objAPI_a, strNoneText_a)
 }
 
 // the station a record names: { name, server, queue, scheme } (the scheme from Settings when the record has none)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrStationOf(objRecord_a)
 {
 	return {
@@ -258,16 +275,18 @@ function zwrStationOf(objRecord_a)
 }
 
 // why a station cannot be saved: [] when it can
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrStationValidate(objValues_a)
 {
 	var arrResult = [];
 	if (String(objValues_a.EDIT__NAME || '').trim().length === 0) { arrResult.push('A station needs a name.'); }
-	if (!/^https?:\/\//i.test(String(objValues_a.EDIT__SERVERURL || '').trim())) { arrResult.push('The ZOSCII MQ server is a URL starting with http:// or https://.'); }
-	if (!/^[0-9a-f]{32}$/i.test(String(objValues_a.EDIT__QUEUEGUID || '').trim())) { arrResult.push('The queue GUID is 32 hex digits.'); }
+	if (!(/^https?:\/\//i).test(String(objValues_a.EDIT__SERVERURL || '').trim())) { arrResult.push('The ZOSCII MQ server is a URL starting with http:// or https://.'); }
+	if (!(/^[0-9a-f]{32}$/i).test(String(objValues_a.EDIT__QUEUEGUID || '').trim())) { arrResult.push('The queue GUID is 32 hex digits.'); }
 	return arrResult;
 }
 
 // why a station cannot be listened to right now: '' when it can
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrStationProblem(objAPI_a, objStation_a)
 {
 	var strResult = '';
@@ -280,6 +299,7 @@ function zwrStationProblem(objAPI_a, objStation_a)
 // ---- the wire: what an item carries (the SCIF envelope)
 
 // a fetched text read: { from, kind, text, name, data }; a plain text (not the envelope) is a text from "?"
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrParse(objAPI_a, strText_a)
 {
 	var objResult = { from: '?', kind: 'text', text: String(strText_a || ''), name: '', data: '' };
@@ -297,6 +317,7 @@ function zwrParse(objAPI_a, strText_a)
 
 // a fetched message as a programme item: { filename, from, type: 'mp3' | 'jpg' | 'text' | 'unreadable', name, text, data
 // (base64, a file's), size (a file's bytes) }
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrItemOf(objAPI_a, objMessage_a)
 {
 	var objParsed = null;
@@ -325,6 +346,7 @@ function zwrItemOf(objAPI_a, objMessage_a)
 
 // ---- the transport: the host's queue natives (a test gives its own with zwrSetTransport)
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrNativeTransport(objAPI_a)
 {
 	function resolve(varResult_a, fnThen_a)
@@ -354,11 +376,13 @@ function zwrNativeTransport(objAPI_a)
 	};
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSetTransport(objTransport_a)
 {
 	g_objZwrTransport = objTransport_a;
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrTransport(objAPI_a)
 {
 	if (g_objZwrTransport === null) { g_objZwrTransport = zwrNativeTransport(objAPI_a); }
@@ -368,6 +392,7 @@ function zwrTransport(objAPI_a)
 // ---- the programme: the next item of a station after a pointer
 
 // cb_a(objItem | null, strError): the next item after strAfter_a (zwrItemOf), null at the end of the queue
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrNext(objAPI_a, objStation_a, strAfter_a, cb_a)
 {
 	var strProblem = zwrStationProblem(objAPI_a, objStation_a);
@@ -382,6 +407,7 @@ function zwrNext(objAPI_a, objStation_a, strAfter_a, cb_a)
 }
 
 // an MP3 heard written to the MP3 folder (the entropy pool); cb_a(strPath) ('' when there is no folder, or the write failed)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSaveMP3(objAPI_a, objItem_a, cb_a)
 {
 	var objNative = objAPI_a.hostNative();
@@ -392,13 +418,14 @@ function zwrSaveMP3(objAPI_a, objItem_a, cb_a)
 	else
 	{
 		strName = zwrSafeFileName(objItem_a.name || objItem_a.filename);
-		if (!/\.mp3$/i.test(strName)) { strName += '.mp3'; }
+		if (!(/\.mp3$/i).test(strName)) { strName += '.mp3'; }
 		strPath = strFolder + ((strFolder.charAt(strFolder.length - 1) === '\\' || strFolder.charAt(strFolder.length - 1) === '/') ? '' : '\\') + strName;
 		cb_a((objNative.saveFileBase64(strPath, objItem_a.data) === true) ? strPath : '');
 	}
 }
 
 // a file name from a track's name: the characters a file name may have
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrSafeFileName(strName_a)
 {
 	var strResult = String(strName_a || '').replace(/^.*[\\\/]/, '').replace(/[^A-Za-z0-9 ._()\[\]-]/g, '_').trim();
@@ -406,12 +433,14 @@ function zwrSafeFileName(strName_a)
 }
 
 // what the player does at the end of the programme: 'repeat' | 'wait' | 'stop'
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrAtEnd()
 {
 	return zwrBehaviourOf(zwrSettings().SETTINGS__BEHAVIOUR);
 }
 
 // a form's way in: the settings read (and the host told the MP3 folder); cb_a() when the form may render
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function zwrInit(objAPI_a, cb_a)
 {
 	zwrSettingsLoad(objAPI_a, function() { cb_a(); });

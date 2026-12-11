@@ -2,6 +2,13 @@
  "key": "zwr",
  "title": "ZOSCII Web Radio",
  "version": "1.0",
+ "code": "ZWR",
+ "scripts": [
+  {
+   "name": "zwrInit",
+   "url": "space:zwrcommon.js"
+  }
+ ],
  "hide": [
   "Wiki"
  ],

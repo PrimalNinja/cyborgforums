@@ -99,7 +99,7 @@ function ForumProfileForm(strFormID_a, objAPI_a, objParameters_a)
 		var strNew = String(objData.PROFILE__NEWPASSWORD || '');
 		var strError = '';
 
-		if ((strAlias.length === 0) || /\s/.test(strAlias))
+		if ((strAlias.length === 0) || (/\s/).test(strAlias))
 		{
 			strError = 'The display name is one word, no spaces.';
 		}

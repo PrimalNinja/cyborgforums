@@ -22,6 +22,7 @@ var FORUM_FILEURL = String(window.location && window.location.href ? window.loca
 // an address list it cannot read; the pictures and what they decode never leave the page
 
 // a post's or message's attachments as a line of wiki links (pictures are already in the text where the author put them)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumAttachmentsWiki(arrAttachments_a)
 {
 	var strResult = '';
@@ -40,6 +41,7 @@ function forumAttachmentsWiki(arrAttachments_a)
 }
 
 // a window takes pictures dropped on it: fnFile_a(objFile) per file dropped (a file dropped beside it must not replace the page)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumBindDrop(objAPI_a, strFormID_a, fnFile_a)
 {
 	objAPI_a.element('#' + strFormID_a, '.ge-formbody').on('dragover', function(objEvent_a)
@@ -65,6 +67,7 @@ function forumBindDrop(objAPI_a, strFormID_a, fnFile_a)
 
 // "app forum <operation> [<p3>] [<r>]" with a JSON content; cb(objData, strError, objReply) - objData is the reply's
 // content decoded (null when there is none or it is not JSON). Words travel in the content ({ words }), never on the line
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumCall(objAPI_a, strOperation_a, strP3_a, strR_a, objContent_a, cb_a)
 {
 	var strCommand = 'app forum ' + strOperation_a + ' ' + (strP3_a || '-') + ((strR_a && String(strR_a).length > 0) ? (' ' + strR_a) : '');
@@ -85,12 +88,14 @@ function forumCall(objAPI_a, strOperation_a, strP3_a, strR_a, objContent_a, cb_a
 	});
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumFileURL(strGuid_a)
 {
 	return FORUM_FILEURL + encodeURIComponent(String(strGuid_a));
 }
 
 // the renderers and the wiki library the page may not have yet, then the settings once per page; cb(strError)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumInit(objAPI_a, cb_a)
 {
 	var strJS = window.g_strJSDir || 'js/';
@@ -141,6 +146,7 @@ function forumInit(objAPI_a, cb_a)
 	});
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumIsPicture(strKind_a)
 {
 	return (['jpg', 'jpeg', 'png', 'gif', 'webp'].indexOf(String(strKind_a).toLowerCase()) >= 0);
@@ -149,6 +155,7 @@ function forumIsPicture(strKind_a)
 // a lister's request ({ parameters: offset, limit, search, order }) as the content the server's lists take: { offset,
 // limit, search, order: [{ fieldname, ascending }] } - the server pages, searches and orders (app.php forumPage); none
 // asked for: the first page of intLimit_a rows
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumListContent(objRequest_a, intLimit_a)
 {
 	var objResult = { offset: 0, limit: intLimit_a, search: '', order: [] };
@@ -176,6 +183,7 @@ function forumListContent(objRequest_a, intLimit_a)
 
 // a page the server answered ({ items, offset, limit, total }) as the lister's response: its rows made from the items
 // by the window (arrRows_a), its columns and toolbar
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumListResponse(objData_a, arrFields_a, arrRows_a, arrOperations_a)
 {
 	return {
@@ -187,6 +195,7 @@ function forumListResponse(objData_a, arrFields_a, arrRows_a, arrOperations_a)
 }
 
 // other windows told something changed; each window's watcher decides what to redraw (objEvent_a.from is the teller)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumNotify(objEvent_a)
 {
 	var intI = 0;
@@ -198,6 +207,7 @@ function forumNotify(objEvent_a)
 
 // a file picked from the browser and uploaded ahead of the post it will hang on (app forum attach): cb(objAttachment)
 // with { guid, name, size, kind }, or nothing when the pick is cancelled; a refusal (size, kind) is the desktop's dialog
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumPickAndUpload(objAPI_a, cb_a)
 {
 	forumPickFile(objAPI_a, function(strName_a, strBase64_a, intSize_a)
@@ -224,6 +234,7 @@ function forumPickAndUpload(objAPI_a, cb_a)
 }
 
 // a file picked from the browser: cb(name, base64, size)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumPickFile(objAPI_a, cb_a)
 {
 	var objInput = document.createElement('input');
@@ -256,6 +267,7 @@ function forumPickFile(objAPI_a, cb_a)
 }
 
 // a picture picked from the browser as its bytes: cb(arrBytes, strName)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumPickPicture(cb_a)
 {
 	var objInput = document.createElement('input');
@@ -277,6 +289,7 @@ function forumPickPicture(cb_a)
 }
 
 // a file's bytes: cb(arrBytes, strName)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumReadPicture(objFile_a, cb_a)
 {
 	var objReader = new FileReader();
@@ -290,6 +303,7 @@ function forumReadPicture(objFile_a, cb_a)
 
 // one node of the editor as wiki text. Blocks (a line the browser made a div or p of, a heading, a list) are fenced
 // with \u0001 ... \u0002, which forumRichToWiki turns into line ends
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumRichNodeToWiki(objNode_a)
 {
 	var strResult = '';
@@ -428,6 +442,7 @@ function forumRichNodeToWiki(objNode_a)
 }
 
 // what is in a rich text editor (its element) as wiki text
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumRichToWiki(objElement_a)
 {
 	var strResult = '';
@@ -453,6 +468,7 @@ function forumRichToWiki(objElement_a)
 // wiki's own <code> blocks kept; the field's imageurl (FORUM_FILEURL) fetches the pictures ([[Image:guid|name]]).
 // What is inside a code block is left as written: the wiki makes text of it itself (neutered here as well, a < in
 // code was drawn as &lt;)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumSafeWiki(strWiki_a)
 {
 	var strResult = String(strWiki_a || '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&lt;(\/?)code&gt;/gi, '<$1code>');
@@ -466,6 +482,7 @@ function forumSafeWiki(strWiki_a)
 }
 
 // the subject and text a secured message carries, under these ROMs; null when these are not its pictures
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumSecureDecode(objRoms_a, strBase64_a)
 {
 	var objResult = null;
@@ -500,6 +517,7 @@ function forumSecureDecode(objRoms_a, strBase64_a)
 }
 
 // a subject and text as the secured message to send (base64), or null when the pictures cannot carry it
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumSecureEncode(objRoms_a, strSubject_a, strText_a)
 {
 	var arrSealed = lssEncode(zbytesFromString(JSON.stringify({ subject: strSubject_a, text: strText_a })), objRoms_a);
@@ -508,6 +526,7 @@ function forumSecureEncode(objRoms_a, strSubject_a, strText_a)
 }
 
 // the ROMs remembered for a member on this page ('' or unknown = null)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumSecureKeys(strUser_a)
 {
 	var strKey = String(strUser_a || '').toLowerCase();
@@ -516,6 +535,7 @@ function forumSecureKeys(strUser_a)
 }
 
 // the ROMs remembered for a member while this page lives (null forgets them)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumSecureRemember(strUser_a, objRoms_a)
 {
 	var strKey = String(strUser_a || '').toLowerCase();
@@ -535,6 +555,7 @@ function forumSecureRemember(strUser_a, objRoms_a)
 
 // two pictures as the ROMs of a secured chat: { roms, error }; the order given is the order used. Refused: a picture
 // too small or too plain, the same picture twice, and the pair that opens a login this browser keeps
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumSecureRoms(arrPicture1_a, arrPicture2_a)
 {
 	var objResult = { roms: null, error: '' };
@@ -574,6 +595,7 @@ function forumSecureRoms(arrPicture1_a, arrPicture2_a)
 	return objResult;
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumSize(intBytes_a)
 {
 	var strResult = intBytes_a + ' bytes';
@@ -588,6 +610,7 @@ function forumSize(intBytes_a)
 	return strResult;
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumUnwatch(fnWatcher_a)
 {
 	var arrKept = [];
@@ -602,12 +625,14 @@ function forumUnwatch(fnWatcher_a)
 	g_arrForumWatchers = arrKept;
 }
 
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumWatch(fnWatcher_a)
 {
 	g_arrForumWatchers.push(fnWatcher_a);
 }
 
 // a server time (UTC "Y-m-d H:i:s") as people read it: "just now", "5 min ago", "3 h ago", "yesterday", else the date
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumWhen(strUTC_a)
 {
 	var strText = String(strUTC_a || '');
@@ -651,6 +676,7 @@ function forumWhen(strUTC_a)
 
 // a post's wiki text as the HTML a rich text editor starts with: what the wiki draws (the post's pictures fetched
 // as the wiki field fetches them)
+// CLAUDE FUCKUP NEXT LINE: should be in an API somewhere
 function forumWikiToRich(strWiki_a)
 {
 	var strResult = '';
